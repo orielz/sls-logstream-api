@@ -3,12 +3,14 @@ import logger from './common/logger';
 
 export interface RepoTagRequest {
   repo_name: string;
-  tags: string[];
+  from_tag: string;
+  to_tag: string;
 }
 
 export interface GetFilesResponse {
   repo_name: string;
-  tags: string[];
+  from_tag: string;
+  to_tag: string;
   files: FileResult[];
 }
 
@@ -16,19 +18,20 @@ export const getFilesByReposAndTags = async (
   requests: RepoTagRequest[]
 ): Promise<GetFilesResponse[]> => {
   logger.info(`Fetching files for ${requests.length} repo(s)`, {
-    repos: requests.map((r) => ({ repo: r.repo_name, tags: r.tags })),
+    repos: requests.map((r) => ({ repo: r.repo_name, from_tag: r.from_tag, to_tag: r.to_tag })),
   });
 
   const results: GetFilesResponse[] = [];
 
   // Process each repo request
   for (const request of requests) {
-    const { repo_name, tags } = request;
+    const { repo_name, from_tag, to_tag } = request;
 
     if (!repo_name) {
       results.push({
         repo_name: '',
-        tags: [],
+        from_tag: '',
+        to_tag: '',
         files: [
           {
             repo_name: '',
@@ -43,10 +46,11 @@ export const getFilesByReposAndTags = async (
       continue;
     }
 
-    if (!tags || tags.length === 0) {
+    if (!from_tag || !to_tag) {
       results.push({
         repo_name,
-        tags: [],
+        from_tag: from_tag || '',
+        to_tag: to_tag || '',
         files: [
           {
             repo_name,
@@ -54,7 +58,7 @@ export const getFilesByReposAndTags = async (
             key: '',
             filename: '',
             content: '',
-            error: 'At least one tag is required',
+            error: 'from_tag and to_tag are required',
           },
         ],
       });
@@ -62,21 +66,23 @@ export const getFilesByReposAndTags = async (
     }
 
     try {
-      const files = await findFilesByRepoAndTags(repo_name, tags);
+      const files = await findFilesByRepoAndTags(repo_name, [from_tag, to_tag]);
       results.push({
         repo_name,
-        tags,
+        from_tag,
+        to_tag,
         files,
       });
     } catch (error) {
       logger.error(`Error fetching files for repo: ${repo_name}`, error);
       results.push({
         repo_name,
-        tags,
+        from_tag,
+        to_tag,
         files: [
           {
             repo_name,
-            tags,
+            tags: [from_tag, to_tag],
             key: '',
             filename: '',
             content: '',

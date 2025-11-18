@@ -29,12 +29,14 @@ export const CONSOLE_LOGGING_LEVEL = getEnv('CONSOLE_LOGGING_LEVEL', 'info');
 export const REMOTE_LOGGING_LEVEL = getEnv('REMOTE_LOGGING_LEVEL', 'info');
 
 /**
- * AWS default region name
+ * AWS default region name (optional, will use AWS_REGION or Lambda region if not set)
  */
-export const AWS_DEFAULT_REGION = getEnv('AWS_DEFAULT_REGION');
+export const AWS_DEFAULT_REGION = getEnv('AWS_DEFAULT_REGION', process.env.AWS_REGION || 'us-east-1');
 
 /**
  * Default S3 bucket for logstream files
  */
 export const LOGSTREAM_S3_BUCKET = getEnv('LOGSTREAM_S3_BUCKET', '');
+
+
 

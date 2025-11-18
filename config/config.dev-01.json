@@ -1,0 +1,10 @@
+{
+  "VPC": "${ssm:/VPC_ID}",
+  "VPC_ENDPOINT": "${ssm:/LAMBDA_VPC_ENDPOINT_ID}",
+  "SUBNET1": "${ssm:/PRIVATE_SUBNET1_ID}",
+  "SUBNET2": "${ssm:/PRIVATE_SUBNET2_ID}",
+  "SEC_GROUP": "${ssm:/COMMON_LAMBDA_SG_ID}",
+  "DD_FORWARDER_ARN": "arn:aws:lambda:eu-central-1:511030405900:function:datadog-forwarder",
+  "REGION": "eu-central-1"
+}
+

@@ -40,11 +40,13 @@ POST /api/v1/logstream/get-changelog
 [
   {
     "repo_name": "gitstream-sls-pipeline",
-    "tags": ["0.3.908", "0.3.930"]
+    "from_tag": "0.3.920",
+    "to_tag": "0.3.930"
   },
   {
     "repo_name": "another-repo",
-    "tags": ["v1.0.0"]
+    "from_tag": "v1.0.0",
+    "to_tag": "v1.0.1"
   }
 ]
 ```
@@ -54,7 +56,8 @@ POST /api/v1/logstream/get-changelog
 [
   {
     "repo_name": "gitstream-sls-pipeline",
-    "tags": ["0.3.920", "0.3.930"],
+    "from_tag": "0.3.920",
+    "to_tag": "0.3.930",
     "files": [
       {
         "repo_name": "gitstream-sls-pipeline",
@@ -74,12 +77,13 @@ POST /api/v1/logstream/get-changelog
   },
   {
     "repo_name": "another-repo",
-    "tags": ["v1.0.0"],
+    "from_tag": "v1.0.0",
+    "to_tag": "v1.0.1",
     "files": [
       {
         "repo_name": "another-repo",
-        "tags": ["v1.0.0"],
-        "key": "changelogs/owner/another-repo/v1.0.0/client.md",
+        "tags": ["v1.0.0", "v1.0.1"],
+        "key": "changelogs/owner/another-repo/v1.0.0-v1.0.1/client.md",
         "filename": "client.md",
         "content": "# Changelog content..."
       }
@@ -90,10 +94,9 @@ POST /api/v1/logstream/get-changelog
 
 **Notes:**
 - The API accepts an array of repo requests
-- Each request can have one or multiple tags
-- If multiple tags are provided, the API searches for files matching the pattern `{tag1}-{tag2}`
-- If a single tag is provided, the API searches for files containing that tag
-- Files are expected to be in S3 at: `changelogs/{owner}/{repo}/{tag1}-{tag2}/{filename}.md`
+- Each request must have `from_tag` and `to_tag` fields
+- The API searches for files matching the pattern `{from_tag}-{to_tag}` in S3
+- Files are expected to be in S3 at: `changelogs/{owner}/{repo}/{from_tag}-{to_tag}/{filename}.md`
 - Returns all `.md` files found for the matching tag range
 - Content is returned as markdown text (not parsed JSON)
 

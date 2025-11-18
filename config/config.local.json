@@ -4,7 +4,7 @@
   "SUBNET1": "-",
   "SUBNET2": "-",
   "SEC_GROUP": "-",
-  "REGION": "us-east-2",
+  "REGION": "us-east-1",
   "DD_FORWARDER_ARN": "-"
 }
 

@@ -1,9 +1,15 @@
 import { S3Client, GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
-import { AWS_DEFAULT_REGION, LOGSTREAM_S3_BUCKET } from './env';
+import { fromIni } from '@aws-sdk/credential-providers';
+import { LOGSTREAM_S3_BUCKET } from './env';
 import logger from './logger';
 
+// Initialize S3 client with AWS profile support
+// Use AWS_REGION or AWS_DEFAULT_REGION from environment, fallback to us-east-1
+const awsProfile = process.env.AWS_PROFILE || 'linearb-dev-01';
+const awsRegion = process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || 'us-east-1';
 const s3Client = new S3Client({
-  region: AWS_DEFAULT_REGION
+  region: awsRegion,
+  credentials: fromIni({ profile: awsProfile })
 });
 
 export interface FetchFileOptions {

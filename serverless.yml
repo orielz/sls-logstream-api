@@ -48,6 +48,7 @@ custom:
   env_config: ${file(config/config.${opt:stage}.json)}
   serverless-offline:
     httpPort: 3199
+    host: 0.0.0.0
   prune:
     automatic: true
     includeLayers: true
@@ -91,4 +92,6 @@ resources:
         Name: 'LOGSTREAM_API_URL'
         Type: String
         Value: { "Fn::Join" : ["", ["https://", { "Ref" : "ApiGatewayRestApi" }, ".execute-api.", "${self:custom.env_config.REGION}", ".amazonaws.com/", "${opt:stage}"] ]  }
+
+
 

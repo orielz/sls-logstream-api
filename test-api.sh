@@ -18,3 +18,5 @@ curl -X POST http://localhost:3199/api/v1/logstream/get-changelog \
   ]'
 echo -e "\n"
 
+
+

@@ -1,0 +1,12 @@
+ENV: ${opt:stage}
+NODE_ENV: production
+LINB_SELF_SERVICE_ID: ${self:service}
+LOGSTREAM_S3_BUCKET: linearb-logstream-dev-01
+DD_API_KEY: ${ssm:/DD_API_KEY}
+DD_APP_KEY: ${ssm:/DD_APP_KEY}
+DD_ENV_TAG: ${ssm:/DD_ENV_TAG}
+DD_STATSD_HOST: ${ssm:/DD_STATSD_HOST}
+DD_STATSD_PORT: ${ssm:/DD_STATSD_PORT}
+CONSOLE_LOGGING_LEVEL: info
+REMOTE_LOGGING_LEVEL: info
+

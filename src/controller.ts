@@ -18,14 +18,19 @@ logstreamRouter.post(
       .isString()
       .notEmpty()
       .withMessage('repo_name is required'),
-    body('*.tags').exists().isArray().withMessage('tags must be an array'),
-    body('*.tags.*')
+    body('*.from_tag')
+      .exists()
       .isString()
       .notEmpty()
-      .withMessage('Each tag must be a non-empty string'),
+      .withMessage('from_tag is required'),
+    body('*.to_tag')
+      .exists()
+      .isString()
+      .notEmpty()
+      .withMessage('to_tag is required'),
   ],
   catchAsyncErrors(async (req, res) => {
-    const requests = req.body as Array<{ repo_name: string; tags: string[] }>;
+    const requests = req.body as Array<{ repo_name: string; from_tag: string; to_tag: string }>;
     const results = await getFilesByReposAndTags(requests);
     res.json(results);
   })
