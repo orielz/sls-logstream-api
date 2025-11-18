@@ -1,0 +1,10 @@
+{
+  "VPC": "-",
+  "VPC_ENDPOINT": "-",
+  "SUBNET1": "-",
+  "SUBNET2": "-",
+  "SEC_GROUP": "-",
+  "REGION": "us-east-2",
+  "DD_FORWARDER_ARN": "-"
+}
+

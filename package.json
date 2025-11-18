@@ -1,0 +1,59 @@
+{
+  "name": "sls-logstream-api",
+  "version": "1.0.0",
+  "description": "Serverless service for fetching file content from S3",
+  "author": "LinearB",
+  "license": "MIT",
+  "engines": {
+    "npm": ">9",
+    "node": "=22.11.0"
+  },
+  "scripts": {
+    "preinstall": "if ! grep -Fxq 'engine-strict=true' .npmrc; then echo '\nengine-strict=true' >> .npmrc; fi",
+    "clean-build": "rimraf dist ; rimraf .build ; rimraf .serverless",
+    "build": "npm run clean-build && tsc",
+    "test": "ENV=test mocha src/tests/**/*.test.ts --recursive --exit --require ts-node/register",
+    "test-coverage": "nyc npm test",
+    "eslint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@linearb/linode-common": "3.0.43",
+    "@linearb/linode-logger": "2.0.18",
+    "@vendia/serverless-express": "^4.10.1",
+    "@aws-sdk/client-s3": "^3.879.0",
+    "axios": "^0.21.1",
+    "body-parser": "^1.20.0",
+    "dotenv": "6.2.0",
+    "express": "4.17.3",
+    "express-validator": "^6.15.0",
+    "lodash": "^4.17.15",
+    "validator": "^11.1.0"
+  },
+  "devDependencies": {
+    "@linearb/eslint-config-linearb": "1.0.103",
+    "@types/aws-lambda": "^8.10.101",
+    "@types/express": "^4.17.13",
+    "@types/jest": "^27.5.2",
+    "@types/mocha": "^5.2.5",
+    "@types/node": "^20.19.10",
+    "@types/sinon": "^7.0.5",
+    "chai": "4.2.0",
+    "husky": "^7.0.4",
+    "lint-staged": "^10.5.4",
+    "mocha": "^8.3.2",
+    "nyc": "17.1.0",
+    "rimraf": "2.6.3",
+    "serverless": "^3.22.0",
+    "serverless-api-gateway-throttling": "^1.2.2",
+    "serverless-offline": "^13.9.0",
+    "serverless-plugin-git-variables": "^5.2.0",
+    "serverless-plugin-lambda-insights": "^2.0.0",
+    "serverless-plugin-nametag": "^1.1.0",
+    "serverless-plugin-typescript": "^2.1.4",
+    "serverless-prune-versions": "^1.0.4",
+    "sinon": "7.1.1",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.9.2"
+  }
+}
+

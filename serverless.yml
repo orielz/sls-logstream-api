@@ -1,0 +1,94 @@
+service: sls-logstream-api
+frameworkVersion: ">=3.20.0 <4.0.0"
+variablesResolutionMode: 20210326
+provider:
+  name: aws
+  runtime: nodejs22.x
+  lambdaHashingVersion: 20201221
+  region: ${self:custom.env_config.REGION}
+  deploymentBucket:
+    name: sls-linearb-deployment-bucket-${opt:stage}
+  apiGateway:
+    resourcePolicy:
+    - Effect: Allow
+      Principal: "*"
+      Action: execute-api:Invoke
+      Resource:
+        - execute-api:/*
+    - Effect: Deny
+      Principal: "*"
+      Action: execute-api:Invoke
+      Resource:
+        - execute-api:/*
+      Condition:
+        StringNotEquals:
+          aws:SourceVpc: ${file(config/config.${opt:stage}.json):VPC}
+  vpcEndpointIds:
+    - ${file(config/config.${opt:stage}.json):VPC_ENDPOINT}
+  environment: ${file(config/ssm.${opt:stage}.yml)}
+  stackName: sls-logstream-api
+  apiName: sls-logstream-api
+  endpointType: private
+  stage: ${opt:stage}
+
+  vpc:
+    securityGroupIds:
+      - ${file(config/config.${opt:stage}.json):SEC_GROUP}
+    subnetIds:
+      - ${file(config/config.${opt:stage}.json):SUBNET1}
+      - ${file(config/config.${opt:stage}.json):SUBNET2}
+
+custom:
+  apiGatewayThrottling:
+    maxRequestsPerSecond: 200
+    maxConcurrentRequests: 200
+  nametag:
+    tag: true
+    tagName: LambdaFuncName
+  env_config: ${file(config/config.${opt:stage}.json)}
+  serverless-offline:
+    httpPort: 3199
+  prune:
+    automatic: true
+    includeLayers: true
+    number: 10
+
+plugins:
+  - serverless-plugin-typescript
+  - serverless-plugin-lambda-insights
+  - serverless-api-gateway-throttling
+  - serverless-plugin-git-variables
+  - serverless-plugin-nametag
+  - serverless-offline
+  - serverless-prune-versions
+
+functions:
+  sls-logstream-api:
+    role: !Sub arn:aws:iam::${AWS::AccountId}:role/linta-batch-lambda
+    handler: src/handler.handler
+    name: sls-logstream-api
+    memorySize: 1028
+    timeout: 30
+    lambdaInsights: true
+    events:
+      - http:
+          path: api/v1/logstream/{proxy+}
+          method: any
+          cors: true
+
+package:
+  exclude:
+    - config/**
+    - src/tests/**
+  include:
+    - src/**/*
+
+resources:
+  Resources:
+    SSMParameterForUrl:
+      Type: AWS::SSM::Parameter
+      Properties:
+        Name: 'LOGSTREAM_API_URL'
+        Type: String
+        Value: { "Fn::Join" : ["", ["https://", { "Ref" : "ApiGatewayRestApi" }, ".execute-api.", "${self:custom.env_config.REGION}", ".amazonaws.com/", "${opt:stage}"] ]  }
+

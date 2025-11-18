@@ -1,0 +1,11 @@
+node_modules/
+.serverless/
+.build/
+dist/
+.env
+.env-ci
+*.log
+.DS_Store
+coverage/
+.nyc_output/
+

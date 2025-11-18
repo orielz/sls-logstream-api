@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "module": "commonjs",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "target": "ES2017",
+    "allowJs": true,
+    "outDir": ".build",
+    "moduleResolution": "node",
+    "lib": ["es2017", "ES6"],
+    "sourceMap": true,
+    "rootDir": "./",
+    "types": ["node", "express", "sinon", "mocha"]
+  },
+  "exclude": [
+    "node_modules",
+    "./node_modules",
+    ".serverless/**/*"
+  ]
+}
+
